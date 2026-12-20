@@ -1,0 +1,9 @@
+/build/
+/out/
+/assets/*.dll
+/assets/descriptions.pcm
+/loader/runtime/
+/loader/obj/
+/loader/bin/
+__pycache__/
+*.log

@@ -1,0 +1,69 @@
+{
+  "sha256": "ed49a2c39ce41c6049a209cbeed382b8b9e9b2d0ca79e513d1f248c88089984f",
+  "files": {
+    "loader/runtime/Loader/X64/Colorful.Console.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Colorful.Console.dll",
+      "sha256": "8174dd6113b128d4a5eca173893e613df855eec3ccaac23f794900c81398be6a"
+    },
+    "loader/runtime/Loader/X64/Indieteur.SAMAPI.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Indieteur.SAMAPI.dll",
+      "sha256": "fd459d2ada1bef66d5d55201fdb7266bfed0d446be75263947cc7fc8077fa193"
+    },
+    "loader/runtime/Loader/X64/Indieteur.VDFAPI.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Indieteur.VDFAPI.dll",
+      "sha256": "44000fe8b402ef68ae588c5165854dddaacaee4d8287bc1cf61d2d8b9c632ade"
+    },
+    "loader/runtime/Loader/X64/McMaster.NETCore.Plugins.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/McMaster.NETCore.Plugins.dll",
+      "sha256": "9d2e21a0fc208ad024c0d970eeed1032ac81617e65d68bb66d2b63a3c2907f5c"
+    },
+    "loader/runtime/Loader/X64/Reloaded.Memory.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Reloaded.Memory.dll",
+      "sha256": "a5799dd95703ddcf4f730039e246dd7aeb3928f0a9771afffaf930662a6ae418"
+    },
+    "loader/runtime/Loader/X64/Reloaded.Mod.Interfaces.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Reloaded.Mod.Interfaces.dll",
+      "sha256": "725984c4ae111cad4437ba23f887258c3c5624f5243b05f116b8fe6fbc75344d"
+    },
+    "loader/runtime/Loader/X64/Reloaded.Mod.Loader.deps.json": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Reloaded.Mod.Loader.deps.json",
+      "sha256": "d5b6f1b42e6d57ed28c2a680fc50b25b24e2578326fa692cbb77a0d6c7cbedaf"
+    },
+    "loader/runtime/Loader/X64/Reloaded.Mod.Loader.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Reloaded.Mod.Loader.dll",
+      "sha256": "2bf119a29b62ffb638687d1196578bfc0edf22726fc3ee459f1f3ebb5cf52dfb"
+    },
+    "loader/runtime/Loader/X64/Reloaded.Mod.Loader.IO.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Reloaded.Mod.Loader.IO.dll",
+      "sha256": "550b86744c2a4004269ec3ff00e5e36175e7873c9e9d4345d0af89c601d732e2"
+    },
+    "loader/runtime/Loader/X64/Reloaded.Mod.Loader.runtimeconfig.json": {
+      "path": "files/Tekken7Access/Reloaded-II/Loader/X64/Reloaded.Mod.Loader.runtimeconfig.json",
+      "sha256": "8a66ecf499684b2071b18b52902928ff37efd4131729e1b04ea7dbb6d93ef23d"
+    },
+    "assets/descriptions.pcm": {
+      "path": "files/Tekken7Access/Reloaded-II/Mods/Tekken7.Access/descriptions.pcm",
+      "sha256": "5ec1e70de4fa07f8043219d04d25a1ed02017e759ba1715704ec5fa3bbeb84d7"
+    },
+    "assets/prism.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Mods/Tekken7.Access/prism.dll",
+      "sha256": "7c7d09c8c7306e8e1a0c46d603ccb2a391c194c77843400c11b746e7dd56a467"
+    },
+    "assets/SpeechCore.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Mods/Tekken7.Access/SpeechCore.dll",
+      "sha256": "53320832888b4b072f78686315c758ba27be4cee52e57f42a0a4636a691acdf5"
+    },
+    "assets/SRAL.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Mods/Tekken7.Access/SRAL.dll",
+      "sha256": "0a0f8f3d3c3972ac2b54df4ccddbd87d5be3fcb3ea0859af148a711746045f1a"
+    },
+    "assets/tolk.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Mods/Tekken7.Access/tolk.dll",
+      "sha256": "7072a9e5cc6ccae8cfbcdd15f3e66ff5d55584bf9eb56c743ea5886fd5b14a8f"
+    },
+    "assets/UniversalSpeech.dll": {
+      "path": "files/Tekken7Access/Reloaded-II/Mods/Tekken7.Access/UniversalSpeech.dll",
+      "sha256": "8c7cef3bd9c51f0a03b467b3bf27cf76b424ebedf8e56bde9e023d574c9e05fc"
+    }
+  }
+}
