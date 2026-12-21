@@ -8,4 +8,4 @@ Devil's Resonance is an independent community accessibility mod for Tekken 7. Bu
 - [MinHook](https://github.com/TsudaKageyu/minhook) by Tsuda Kageyu and contributors. See the [BSD license and credits](minhook/LICENSE.txt). Sources are under minhook.
 - The health tones come from buu420's Budokai accessibility mods. The finished English scene descriptions use a locally generated version of the author's voice. No voice model or reference recording is distributed.
 
-The [release downloads](https://github.com/buu420/devils-resonance/releases/tag/v0.4.3) include the upstream source archives for Reloaded-II, Reloaded.Memory and Prism. No Tekken executable, game movie or save file is part of this release.
+The [release downloads](https://github.com/buu420/devils-resonance/releases/tag/v0.4.4) include the upstream source archives for Reloaded-II, Reloaded.Memory and Prism. No Tekken executable, game movie or save file is part of this release.

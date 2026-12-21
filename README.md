@@ -1,8 +1,10 @@
 # Devil's Resonance
 
-**Tekken 7 accessibility mod by buu420 · 0.4.3 Beta**
+**Tekken 7 accessibility mod by buu420 · 0.4.4 Beta**
 
 Devil's Resonance reads the menus, character selection, move list and subtitles through your screen reader. Listen for the opponent's position and distance, changes of side and the pitch of both health bars. The English narrator describes the opening, Story and character episodes.
+
+**New in 0.4.4** — Fighter panning is on by default. Swings, hit sounds, fighter voices and footsteps move left and right as the fighters move. Open Options, press F4, then press Up once from Distance to adjust it.
 
 ## Install on Windows
 
@@ -11,7 +13,9 @@ You need **TEKKEN 7 on Steam, English, build 10546199** and the [x64 .NET 9 Desk
 Choose one installation method.
 
 - **Amethyst Accessibility Mod Manager** — Enable the buu420 source, refresh the catalog and include Beta releases. Find TEKKEN 7 and choose Devil's Resonance. The package checks the game build, runtime and existing files before installation. Use the manager to uninstall.
-- **Windows ZIP** — [Download Devil's Resonance for Windows](https://github.com/buu420/devils-resonance/releases/download/v0.4.3/DevilsResonance-v0.4.3-beta-windows.zip). Extract the whole ZIP to a separate folder. Run `Install.cmd`. It looks for your Steam copy and asks for the folder containing `TEKKEN 7.exe` if necessary. Keep the extracted folder. Run its `Uninstall.cmd` to remove the files it installed.
+- **Windows ZIP** — [Download Devil's Resonance for Windows](https://github.com/buu420/devils-resonance/releases/download/v0.4.4/DevilsResonance-v0.4.4-beta-windows.zip). Extract the whole ZIP to a separate folder. Run `Install.cmd`. It looks for your Steam copy and asks for the folder containing `TEKKEN 7.exe` if necessary. Keep the extracted folder. Run its `Uninstall.cmd` to remove the files it installed.
+
+**Updating from 0.4.3** — In Amethyst, refresh the buu420 catalog with Beta releases enabled and choose Update. For the standalone download, run the old folder's `Uninstall.cmd` first and then the new folder's `Install.cmd`. Your preferences stay in place.
 
 If setup reports an existing loader, leave it in place until you know which mod owns it. Remove a previous installation using its own uninstaller before switching methods. Neither installer replaces the Steam executable or installs settings or saves.
 
@@ -62,9 +66,9 @@ If an NVIDIA Highlights prompt appears, it belongs to NVIDIA. The mod cannot rea
 
 ## Accessibility settings
 
-From the main menu open Options. Go up from Game Options or down from Credits to reach Accessibility, then confirm. F4 opens the same page from the Options list. Up and Down move through nine settings. Left and Right change and save a value. Confirm previews the current sound. Back returns to the Options list.
+From the main menu open Options. Go up from Game Options or down from Credits to reach Accessibility, then confirm. F4 opens the same page from the Options list. Up and Down move through ten settings. The list scrolls and wraps. Left and Right change and save a value. Confirm previews the current sound. Back returns to the Options list.
 
-All nine settings use the game's menu controls. Press F7 to repeat the instructions. Changing a sound previews it immediately. A volume of zero silences that channel.
+Press F7 to repeat the instructions. Changing a distance sound previews it immediately. A volume of zero silences that channel.
 
 - **Distance** starts on Wood click. The other choices are Muted knock, Mellow tone, Classic beep and Off.
 - **Distance volume** starts at 90 percent.
@@ -75,6 +79,9 @@ All nine settings use the game's menu controls. Press F7 to repeat the instructi
 - **Menu speech** starts on. Dialogs, manual repeat and the accessibility settings remain available when automatic menu speech is off.
 - **Subtitles** starts on and reads supported visible game text. This works independently of scene descriptions.
 - **Scene descriptions** starts on Narrator. Pick Prism to hear descriptions in your screen reader voice, or Off to disable automatic descriptions. Use F6 to cycle these three choices.
+- **Fighter panning** starts at 100 percent. From Distance, press Up once to reach it. Left and Right change strength in steps of 10. Off restores the game's normal mix. Confirm previews two clicks or tones, first left and then right, using the distance sound and volume. With panning Off, both play in the center. With Distance set to Off, the preview uses Wood click. A distance volume of zero silences the preview.
+
+During a fight, listen for the fighters' own swings, impacts, grunts and footsteps. These move farther apart in stereo as the fighters back away. When they switch sides, the sounds follow them. The effect is independent of the distance cue, health tones, player setting and side announcements. Unidentified sounds keep their original mix.
 
 ## Listening to Story
 
@@ -111,7 +118,9 @@ In a character episode, press Confirm after reading each opening page. When load
 
 ## Scope and testing
 
-The live checks cover startup, first-run setup, Story, character episodes, Arcade, Treasure, local VS, Practice, Ultimate Tekken Bowl, the main menu branches and selected Online screens. These were private tests on the English Steam installation with simulated controllers. Prism rendered speech into memory for these tests. Physical controller feel and listening to normal NVDA output over the game still need confirmation.
+In 0.4.4, simulated controllers on a private desktop were used to test both starting sides, side switches, identical moves from two Kazuyas and the Off, 50 percent and 100 percent settings in Practice. Windows audio measurements confirmed that swings favored the expected speaker. Please report any sounds that come from the wrong side with the fighter, move, stage and speaker or headphone setup.
+
+Checks across versions cover startup, first-run setup, Story, character episodes, Arcade, Treasure, local VS, Practice, Ultimate Tekken Bowl, the main menu branches and selected Online screens. These were private tests on the English Steam installation with simulated controllers. Prism rendered speech into memory for these tests. Physical controller feel and listening to normal NVDA output over the game still need confirmation.
 
 The recorded descriptions are in English. Color names are approximate. Staff credits, image-only content and unusual unlock dialogs may have gaps. Online play, lobbies and the Store are untested.
 
@@ -121,6 +130,6 @@ If the greeting is silent, confirm the game build and the 64-bit .NET 9 Desktop 
 
 The startup DLL is `TekkenGame\Binaries\Win64\dinput8.dll`. The loader log is `Tekken7Access\Reloaded-II\Tekken7Reloaded.log`. Look in `Tekken7Access\Reloaded-II\Mods\Tekken7.Access` for the mod log `access.log` and your saved preferences in `settings.ini`. The mod keeps these folder names for compatibility. To disable the mod temporarily, close the game and rename its startup DLL to `dinput8.devils-resonance-disabled`. Restore its original name before updating or uninstalling.
 
-[Build the mod](BUILD.md) · [Third-party software](THIRD_PARTY_NOTICES.md) · [Release notes and checksums](https://github.com/buu420/devils-resonance/releases/tag/v0.4.3)
+[Build the mod](BUILD.md) · [Third-party software](THIRD_PARTY_NOTICES.md) · [Release notes and checksums](https://github.com/buu420/devils-resonance/releases/tag/v0.4.4)
 
 Devil's Resonance is an independent community project for players who own Tekken 7.

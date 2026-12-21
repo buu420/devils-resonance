@@ -1,6 +1,8 @@
-Devil's Resonance 0.4.3 Beta
+Devil's Resonance 0.4.4 Beta
 Screen reader support for TEKKEN 7 on Windows Steam, English, build 10546199
 By buu420
+
+Updating from the Windows ZIP? Close the game and run Uninstall.cmd from the previous version before installing this one. Your settings will stay in place. Amethyst users can update through the manager.
 
 1. Close the game. Extract the entire ZIP to a separate folder, outside the Tekken 7 folder.
 2. Install the x64 .NET 9 Desktop Runtime if needed. Use 9.0.8 or a newer 9.0 patch.
@@ -9,6 +11,8 @@ By buu420
 4. Start your screen reader, then start TEKKEN 7 through Steam. Listen for Devil's Resonance.
 
 Choose Offline, then Practice to try the fight sounds. The heartbeat is your health and the short ping is the opponent's health. A higher pitch means more health. A faster distance sound means the opponent is closer.
+
+Fighter panning starts at 100 percent. Open Options, press F4 and go up once from Distance. Use Left or Right to change strength. Confirm previews the left and right sides. Off restores the game's usual mix.
 
 Open Options and press F4 for Accessibility. F7 reads controls. F8 repeats speech. F9 checks both health bars. F6 changes automatic scene descriptions. F3 reads the latest visual description.
 

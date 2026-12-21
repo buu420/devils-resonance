@@ -1,7 +1,7 @@
 {
   "ModId": "Tekken7.Access",
   "ModName": "Devil's Resonance",
-  "ModVersion": "0.4.3",
+  "ModVersion": "0.4.4",
   "ModAuthor": "buu420",
   "ModDescription": "Tekken 7 screen reader support, move lists, fight audio and narrated scenes.",
   "ModNativeDll64": "Tekken7Access.dll",

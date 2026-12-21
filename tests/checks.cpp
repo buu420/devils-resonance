@@ -43,12 +43,18 @@ int main() {
     Settings a;
     a.load();
     CHECK(a.get(Settings::Sound) == 0);
+    CHECK(a.get(Settings::FighterPan) == 100);
+    a.change(Settings::FighterPan, -1);
     a.change(Settings::Sound, -1);
     a.change(Settings::Seat, 1);
     a.change(Settings::HealthVolume, 1);
     CHECK(a.save());
     Settings b;
     b.load();
+    CHECK(b.get(Settings::FighterPan) == 90);
+    for (int i = 0; i < 11; ++i)
+        b.change(Settings::FighterPan, -1);
+    CHECK(b.line(Settings::FighterPan) == "Fighter panning, Off");
     CHECK(b.get(Settings::Sound) == 4 && b.get(Settings::Seat) == 1 &&
           b.get(Settings::HealthVolume) == 100);
     fs::remove(a.path);

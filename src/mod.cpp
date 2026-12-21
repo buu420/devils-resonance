@@ -132,13 +132,14 @@ template <typename T> static bool hook(U rva, T fn, T* old) {
 #include "speech.h"
 #include "settings.h"
 #include "combat.h"
+#include "fighter_pan.h"
 #include "movie.h"
 #include "selection.h"
 #include "lists.h"
 #include "bowl.h"
 #include "menus.h"
 #include "reader.h"
-static bool setup() {
+static bool attachCore() {
     return MH_Initialize() == MH_OK &&
            hook(0x453d70, &onGo<'I'>, &go<'I'>) && hook(0x453c70, &onGo<'Q'>, &go<'Q'>) &&
            hook(0x454190, &onGo<'D'>, &go<'D'>) && hook(0x453950, &onGo<'P'>, &go<'P'>) &&
@@ -146,7 +147,15 @@ static bool setup() {
            hook(0x454000, &onGo<'F'>, &go<'F'>) && hook(0x457360, &onText, &setText<'T'>) &&
            hook(0x4577e0, &onHtml, &html) && Bowl::attach() && options::attach() && selectUI::attach() &&
            menuaccess::attach() && leaderboard::attach() && commands::attach() && combat::attach() &&
-           movies::attach() && MH_EnableHook(MH_ALL_HOOKS) == MH_OK;
+           movies::attach();
+}
+static bool setup() {
+    if (!attachCore())
+        return false;
+    // An unavailable audio hook must not prevent the reader from starting.
+    if (!fighterPan::attach())
+        logmsg("Fighter panning unavailable");
+    return MH_EnableHook(MH_ALL_HOOKS) == MH_OK;
 }
 static DWORD WINAPI worker(void*) {
     wchar_t file[MAX_PATH]{}, mod[MAX_PATH]{};

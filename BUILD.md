@@ -15,6 +15,6 @@ Restore-Assets checks the Windows ZIP checksum and restores the packaged upstrea
 
 Stage.py requires a new directory. The result includes the setup scripts and verified inventory. Run Install.cmd in that folder to test the build with your own supported copy of Tekken. Use a clean installation and keep the folder for removal.
 
-For Amethyst, use [the game definition](release/game.json) in a local buu420 catalog. Run the Amethyst author CLI's package build command with `out/Windows/files` as source. Then run `python release/Finalize-Amethyst.py author.zip manager.zip`. This keeps the installer checks in staging and records all 43 game files individually with their hashes. Validate the final archive using `amm-author package validate --plugin buu420 --game tekken-7 --version 0.4.3 --zip manager.zip`.
+For Amethyst, use [the game definition](release/game.json) in a local buu420 catalog. Run the Amethyst author CLI's package build command with `out/Windows/files` as source. Then run `python release/Finalize-Amethyst.py author.zip manager.zip`. This keeps the installer checks in staging and records all 43 game files individually with their hashes. Validate the final archive using `amm-author package validate --plugin buu420 --game tekken-7 --version 0.4.4 --zip manager.zip`.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for the upstream projects and release sources.

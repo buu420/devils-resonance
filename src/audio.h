@@ -47,6 +47,17 @@ struct Bank {
         }
         return out;
     }
+    // Explicit Options preview only. Two identical sounds isolate the balance change.
+    Samples panPreview(int sound, int volume, int strength) const {
+        float p = .0096f * std::clamp(strength, 0, 100);
+        int timbre = sound == 4 ? 0 : sound;
+        Samples left = beacon(timbre, volume, -p), right = beacon(timbre, volume, p);
+        if (left.empty())
+            return {};
+        left.resize(left.size() + 2 * (48000 * 180 / 1000), 0);
+        left.insert(left.end(), right.begin(), right.end());
+        return left;
+    }
     // The two original Budokai banks are concatenated, fixed-duration notes from empty to full.
     Samples health(int own, int other, int volume) const {
         Samples out;

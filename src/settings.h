@@ -11,16 +11,18 @@ struct Settings {
         Menus,
         Captions,
         Description,
+        FighterPan,
         Count
     };
     static constexpr const char* keys[Count] = {"DistanceSound", "DistanceVolume", "HealthSounds",
                                                 "HealthVolume",  "SideChanges",    "Player",
-                                                "MenuSpeech",    "Subtitles",      "Descriptions"};
+                                                "MenuSpeech",    "Subtitles",      "Descriptions",
+                                                "FighterPan"};
     static constexpr const char* labels[Count] = {
         "Distance", "Distance volume", "Health tones", "Health volume",     "Side changes",
-        "Player",   "Menu speech",     "Subtitles",    "Scene descriptions"};
-    static constexpr int defaults[Count] = {0, 90, 1, 100, 1, 0, 1, 1, 1};
-    static constexpr int upper[Count] = {4, 100, 1, 100, 1, 1, 1, 1, 2};
+        "Player",   "Menu speech",     "Subtitles",    "Scene descriptions", "Fighter panning"};
+    static constexpr int defaults[Count] = {0, 90, 1, 100, 1, 0, 1, 1, 1, 100};
+    static constexpr int upper[Count] = {4, 100, 1, 100, 1, 1, 1, 1, 2, 100};
     atomic<int> values[Count]{};
     atomic_bool dirty{};
     fs::path path;
@@ -55,7 +57,9 @@ struct Settings {
             return v == 1 ? "Narrator" : v == 2 ? "Prism" : "Off";
         if (i == Sound)
             return cues::names[v];
-        if (i == HealthVolume || i == DistanceVolume)
+        if (i == FighterPan && !v)
+            return "Off";
+        if (i == HealthVolume || i == DistanceVolume || i == FighterPan)
             return to_string(v) + " percent";
         if (i == Seat)
             return to_string(v + 1);
@@ -128,10 +132,14 @@ static void speak(U menu, const string& value, bool preview = false) {
     }
     emit(preview ? 'V' : 'A', base + (row < 0 ? 8 : row), menu, "Accessibility", value.c_str());
 }
+// Tekken has nine physical rows, including the extra Accessibility slot.
+static constexpr int visibleRows = 9;
+static int firstRow(int selected) { return max(0, selected - visibleRows + 1); }
 static void render(U menu) {
-    for (int i = 0; i < Settings::Count; i++) {
-        state(menu, i, row == i ? "Select" : "Normal");
-        label(menu, i, cfg.line(i));
+    int first = firstRow(row);
+    for (int i = 0; i < visibleRows && first + i < Settings::Count; i++) {
+        state(menu, i, row == first + i ? "Select" : "Normal");
+        label(menu, i, cfg.line(first + i));
     }
 }
 static void navigate(U menu, U task, int native, unsigned pressed, bool ok, bool back, bool toggle) {
@@ -154,19 +162,24 @@ static void navigate(U menu, U task, int native, unsigned pressed, bool ok, bool
         if (up || down) {
             int prev = row;
             row = (row + (up ? Settings::Count - 1 : 1)) % Settings::Count;
-            state(menu, prev, "Normal");
-            state(menu, row, "Select");
+            int first = firstRow(row);
+            if (first != firstRow(prev)) {
+                render(menu);
+            } else {
+                state(menu, prev - first, "Normal");
+                state(menu, row - first, "Select");
+            }
             speak(menu, cfg.line(row));
             return;
         }
         if (pressed & 12) {
             cfg.change(row, (pressed & 4) ? -1 : 1);
-            label(menu, row, cfg.line(row));
+            label(menu, row - firstRow(row), cfg.line(row));
             speak(menu, cfg.line(row), row <= Settings::HealthVolume);
             return;
         }
         if (ok)
-            speak(menu, cfg.line(row), row <= Settings::HealthVolume);
+            speak(menu, cfg.line(row), row <= Settings::HealthVolume || row == Settings::FighterPan);
         return;
     }
     if (toggle || (slot && ok)) {

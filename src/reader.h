@@ -84,6 +84,7 @@ struct Reader {
         auto f = combat::snapshot();
         bool request = focus && edge(VK_F9), readSide = focus && edge(VK_F11);
         auto out = monitor.tick(f, now, focus && !paused && !dialog.active, request, readSide);
+        fighterPan::update(f, monitor.playing);
         if (monitor.playing && !wasPlaying) {
             info.clear();
             selection.clear();
@@ -746,7 +747,14 @@ struct Reader {
             due = e.when;
             info.clear();
             if (focus && e.type == 'V') {
-                if (e.site <= 1) {
+                if (e.site == Settings::FighterPan) {
+                    int volume = cfg.get(Settings::DistanceVolume);
+                    ping.stop();
+                    if (loaded && volume > 0 &&
+                        !ping.play(bank.panPreview(cfg.get(Settings::Sound), volume,
+                                                   cfg.get(Settings::FighterPan)), 48000))
+                        speak("Fighter panning preview unavailable");
+                } else if (e.site <= 1) {
                     ping.stop();
                     distance(.48f);
                 } else {

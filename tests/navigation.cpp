@@ -146,7 +146,9 @@ int main() {
     }
     for (int i = 1; i < Settings::Count; i++) {
         run(2);
-        CHECK(r.repeat() == cfg.line(i) && states[rows[i]] == "Select");
+        int slot = min(i, 8);
+        CHECK(r.repeat() == cfg.line(i) && states[rows[slot]] == "Select");
+        CHECK(labels["_root." + names[slot] + ".DT_Button_Sub" + to_string(slot) + "_mc"] == cfg.line(i));
         int old = cfg.get(i);
         run(4);
         CHECK(cfg.get(i) != old && r.repeat() == cfg.line(i));
@@ -156,7 +158,17 @@ int main() {
     run(2);
     CHECK(options::row == 0);
     run(1);
-    CHECK(options::row == Settings::Description);
+    CHECK(options::row == Settings::FighterPan && states[rows[8]] == "Select");
+    CHECK(r.repeat() == "Fighter panning, 100 percent");
+    run(0, true);
+    CHECK(options::row == Settings::FighterPan && r.repeat() == cfg.line(Settings::FighterPan));
+    CHECK(labels["_root." + names[0] + ".DT_Button_Sub0_mc"] == cfg.line(1));
+    run(4);
+    CHECK(labels["_root." + names[8] + ".DT_Button_Sub8_mc"] == "Fighter panning, 90 percent");
+    run(8);
+    run(1);
+    CHECK(options::row == Settings::Description && states[rows[8]] == "Select");
+    CHECK(labels["_root." + names[0] + ".DT_Button_Sub0_mc"] == cfg.line(0));
     run(0, false, true);
     CHECK(options::slot && options::row < 0 && forwards == 0);
     run(1);
@@ -170,6 +182,6 @@ int main() {
     run(0, false, false, true);
     CHECK(options::row < 0);
     CHECK(data[0x4c0] == 8 && data[0x4b4] == 7);
-    std::cout << "PASS synthetic Options inputs, nine labels, nine settings, F4, return to Tekken, "
+    std::cout << "PASS synthetic Options inputs, nine slots, ten settings, F4, return to Tekken, "
                  "moves, stage flags and selection\n";
 }
