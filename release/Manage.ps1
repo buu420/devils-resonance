@@ -37,7 +37,7 @@ if ($items.Count -ne 43) { throw 'Unexpected payload.' }
 if ($Uninstall) {
     if (!(Test-Path -LiteralPath $marker -PathType Leaf)) { throw 'No standalone installation recorded. For an Amethyst install use the manager to uninstall.' }
     $receipt=Get-Content -LiteralPath $marker -Raw -Encoding UTF8|ConvertFrom-Json
-    if ($receipt.version -ne '0.4.4' -or !$receipt.files) { throw 'Use the uninstaller for your installed version.' }
+    if ($receipt.version -ne '0.4.5' -or !$receipt.files) { throw 'Use the uninstaller for your installed version.' }
     $owned=@($items | Where-Object { $receipt.files -contains $_.Name })
     if ($owned.Count -ne @($receipt.files).Count) { throw 'Installation record does not match this package.' }
     foreach ($item in $owned) {
@@ -54,7 +54,7 @@ if ($Uninstall) {
 }
 if (Test-Path -LiteralPath $marker) {
     if ($items.Where({!$_.Existing}).Count) { throw 'Installation incomplete. Run Uninstall.cmd before reinstalling.' }
-    Write-Host "Devil's Resonance 0.4.4 is already installed."
+    Write-Host "Devil's Resonance 0.4.5 is already installed."
     return
 }
 if ($items.Where({$_.Existing}).Count) {
@@ -68,7 +68,7 @@ try {
         $written.Add($item)
         if ((Get-ContentHash $item.Destination) -ne $item.Hash) { throw "Verification failed at $($item.Name)" }
     }
-    [ordered]@{version='0.4.4';files=@($written|ForEach-Object Name)} | ConvertTo-Json | Out-File -LiteralPath $marker -Encoding UTF8 -NoClobber
+    [ordered]@{version='0.4.5';files=@($written|ForEach-Object Name)} | ConvertTo-Json | Out-File -LiteralPath $marker -Encoding UTF8 -NoClobber
 } catch {
     foreach ($item in $written) {
         if ([IO.File]::Exists($item.Destination) -and (Get-ContentHash $item.Destination) -eq $item.Hash) {
@@ -77,4 +77,4 @@ try {
     }
     throw
 }
-Write-Host "Devil's Resonance 0.4.4 Beta installed. Start your screen reader and launch Tekken 7 through Steam."
+Write-Host "Devil's Resonance 0.4.5 Beta installed. Start your screen reader and launch Tekken 7 through Steam."

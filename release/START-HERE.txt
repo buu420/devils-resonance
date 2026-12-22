@@ -1,4 +1,4 @@
-Devil's Resonance 0.4.4 Beta
+Devil's Resonance 0.4.5 Beta
 Screen reader support for TEKKEN 7 on Windows Steam, English, build 10546199
 By buu420
 
@@ -11,6 +11,8 @@ Updating from the Windows ZIP? Close the game and run Uninstall.cmd from the pre
 4. Start your screen reader, then start TEKKEN 7 through Steam. Listen for Devil's Resonance.
 
 Choose Offline, then Practice to try the fight sounds. The heartbeat is your health and the short ping is the opponent's health. A higher pitch means more health. A faster distance sound means the opponent is closer.
+
+Pause Practice and choose Simple Select to change fighters. Use left or right to cycle names, or press Confirm to browse the list. Confirm your fighter, then the CPU. To keep both fighters, choose Stage Select in the pause menu. F7 reads the controls and F8 repeats the current choice.
 
 Fighter panning starts at 100 percent. Open Options, press F4 and go up once from Distance. Use Left or Right to change strength. Confirm previews the left and right sides. Off restores the game's usual mix.
 

@@ -1,10 +1,10 @@
 # Devil's Resonance
 
-**Tekken 7 accessibility mod by buu420 · 0.4.4 Beta**
+**Tekken 7 accessibility mod by buu420 · 0.4.5 Beta**
 
 Devil's Resonance reads the menus, character selection, move list and subtitles through your screen reader. Listen for the opponent's position and distance, changes of side and the pitch of both health bars. The English narrator describes the opening, Story and character episodes.
 
-**New in 0.4.4** — Fighter panning is on by default. Swings, hit sounds, fighter voices and footsteps move left and right as the fighters move. Open Options, press F4, then press Up once from Distance to adjust it.
+**New in 0.4.5** — Pause Practice and choose **Simple Select** to change either fighter. Prism reads the active character, costume and side as you move. **Stage Select** now announces your confirmation and keeps up when you hold a direction.
 
 ## Install on Windows
 
@@ -13,9 +13,9 @@ You need **TEKKEN 7 on Steam, English, build 10546199** and the [x64 .NET 9 Desk
 Choose one installation method.
 
 - **Amethyst Accessibility Mod Manager** — Enable the buu420 source, refresh the catalog and include Beta releases. Find TEKKEN 7 and choose Devil's Resonance. The package checks the game build, runtime and existing files before installation. Use the manager to uninstall.
-- **Windows ZIP** — [Download Devil's Resonance for Windows](https://github.com/buu420/devils-resonance/releases/download/v0.4.4/DevilsResonance-v0.4.4-beta-windows.zip). Extract the whole ZIP to a separate folder. Run `Install.cmd`. It looks for your Steam copy and asks for the folder containing `TEKKEN 7.exe` if necessary. Keep the extracted folder. Run its `Uninstall.cmd` to remove the files it installed.
+- **Windows ZIP** — [Download Devil's Resonance for Windows](https://github.com/buu420/devils-resonance/releases/download/v0.4.5/DevilsResonance-v0.4.5-beta-windows.zip). Extract the whole ZIP to a separate folder. Run `Install.cmd`. It looks for your Steam copy and asks for the folder containing `TEKKEN 7.exe` if necessary. Keep the extracted folder. Run its `Uninstall.cmd` to remove the files it installed.
 
-**Updating from 0.4.3** — In Amethyst, refresh the buu420 catalog with Beta releases enabled and choose Update. For the standalone download, run the old folder's `Uninstall.cmd` first and then the new folder's `Install.cmd`. Your preferences stay in place.
+**Updating from 0.4.4** — In Amethyst, refresh the buu420 catalog with Beta releases enabled and choose Update. For the standalone download, run the old folder's `Uninstall.cmd` first and then the new folder's `Install.cmd`. Your preferences stay in place.
 
 If setup reports an existing loader, leave it in place until you know which mod owns it. Remove a previous installation using its own uninstaller before switching methods. Neither installer replaces the Steam executable or installs settings or saves.
 
@@ -28,6 +28,14 @@ Listen for "Devil's Resonance." Use the normal game controls. On a default Xbox 
 From the main menu, choose Offline, then Practice. Up from Arcade Battle wraps to Practice. Pick a side, confirm your character, choose the other fighter, then choose a stage. Press X at character select to browse costume slots. The reader says "Random" while the portraits or stage previews cycle.
 
 On the matchup screen, F7 repeats supported Rage Art and Rage Drive commands. Press Menu or Start in Practice to pause. The first tab includes Move List and Sample Combos. In a command, forward means toward the opponent. Each command star is spoken as “star, neutral.” Release the direction so the stick or D-pad returns to center. A sample combo’s difficulty rating is read separately. "Plus" means press together. "Quickly" marks the sequence inside brackets. Press X in the move list to hear the symbol guide. Press F8 to hear a long move or combo again. The damage value for a sample combo comes from the visible list.
+
+### Changing fighters and stages in Practice
+
+Pause and choose **Simple Select** to keep the current stage. On Character, press left or right to cycle fighters, or press Confirm to open the scrolling list. Up and down move through the list. Confirm chooses a name and Back cancels the preview. On Customized Slots and Side, use left and right to change the value. **F8** repeats the current player, highlighted item and controls. **F7** repeats the controls.
+
+Move to **Confirm** to hear your fighter, costume and side. Confirm to edit the CPU fighter. Back from the CPU panel returns to your choices. Confirm on the CPU panel applies both selections. Side changes take effect for the health and position cues when play resumes. Press **F11** to check your side and **F8** to read the visible damage panel.
+
+To keep both fighters and change stages, choose **Stage Select** and answer Yes. The reader announces the highlighted stage and its displayed features. Random stays Random until the game reveals the matchup. Back from the grid asks whether to return to Character Select. Choose No to stay on the same stage tile.
 
 ## Listening at startup
 
@@ -118,6 +126,8 @@ In a character episode, press Confirm after reading each opening page. When load
 
 ## Scope and testing
 
+In 0.4.5, we tested both Simple Select panels in Practice, including scrolling, confirming and canceling. After changing sides, F11 and F8 matched the fighter's position and the visible damage panel. Prism read all 29 stage names and Random. We also checked the stage confirmation, both return prompts and the first fight on the new stage.
+
 In 0.4.4, simulated controllers on a private desktop were used to test both starting sides, side switches, identical moves from two Kazuyas and the Off, 50 percent and 100 percent settings in Practice. Windows audio measurements confirmed that swings favored the expected speaker. Please report any sounds that come from the wrong side with the fighter, move, stage and speaker or headphone setup.
 
 Checks across versions cover startup, first-run setup, Story, character episodes, Arcade, Treasure, local VS, Practice, Ultimate Tekken Bowl, the main menu branches and selected Online screens. These were private tests on the English Steam installation with simulated controllers. Prism rendered speech into memory for these tests. Physical controller feel and listening to normal NVDA output over the game still need confirmation.
@@ -130,6 +140,6 @@ If the greeting is silent, confirm the game build and the 64-bit .NET 9 Desktop 
 
 The startup DLL is `TekkenGame\Binaries\Win64\dinput8.dll`. The loader log is `Tekken7Access\Reloaded-II\Tekken7Reloaded.log`. Look in `Tekken7Access\Reloaded-II\Mods\Tekken7.Access` for the mod log `access.log` and your saved preferences in `settings.ini`. The mod keeps these folder names for compatibility. To disable the mod temporarily, close the game and rename its startup DLL to `dinput8.devils-resonance-disabled`. Restore its original name before updating or uninstalling.
 
-[Build the mod](BUILD.md) · [Third-party software](THIRD_PARTY_NOTICES.md) · [Release notes and checksums](https://github.com/buu420/devils-resonance/releases/tag/v0.4.4)
+[Build the mod](BUILD.md) · [Third-party software](THIRD_PARTY_NOTICES.md) · [Release notes and checksums](https://github.com/buu420/devils-resonance/releases/tag/v0.4.5)
 
 Devil's Resonance is an independent community project for players who own Tekken 7.

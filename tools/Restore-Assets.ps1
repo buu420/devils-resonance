@@ -6,9 +6,9 @@ $map=Get-Content -LiteralPath "$PSScriptRoot\assets.json" -Raw -Encoding UTF8 | 
 if (!$Zip) {
     $cache=Join-Path $root 'build'
     [void][IO.Directory]::CreateDirectory($cache)
-    $Zip=Join-Path $cache 'DevilsResonance-v0.4.4-beta-windows.zip'
+    $Zip=Join-Path $cache 'DevilsResonance-v0.4.5-beta-windows.zip'
     if (!(Test-Path -LiteralPath $Zip)) {
-        Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/buu420/devils-resonance/releases/download/v0.4.4/DevilsResonance-v0.4.4-beta-windows.zip' -OutFile $Zip
+        Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/buu420/devils-resonance/releases/download/v0.4.5/DevilsResonance-v0.4.5-beta-windows.zip' -OutFile $Zip
     }
 }
 if ((Get-FileHash -LiteralPath $Zip).Hash -ne $map.sha256) { throw 'Unexpected Windows release archive.' }

@@ -138,6 +138,17 @@ struct Reader {
     bool listActive = false;
     string help, info, selection, activeCaption, lastSpoken, retry, chapter;
     map<string, bool> stageFlags;
+    U stageOwner = 0;
+    string stageName;
+    ULONGLONG scrollSince = 0;
+    // Holding a direction advances the roster or stage grid every 66 ms.
+    // Read the latest focus periodically, and always read where it stops.
+    void schedulePicker(ULONGLONG when) {
+        if (!changed || !scrollSince)
+            scrollSince = when;
+        due = min(when + 85, scrollSince + 230);
+        changed = true;
+    }
     string character[2], promptName[2], promptBody[2];
     bool versus = false;
     string stageGuide[2];
@@ -294,8 +305,13 @@ struct Reader {
         string_view p = e.path;
         if (p.starts_with("_root."))
             p.remove_prefix(6);
-        if (p == "LOADING_ICON_mc")
+        if (p == "LOADING_ICON_mc") {
             firstLoad.icon(e.value, e.when);
+            if (practice.replacingFighters && e.value == "Off") {
+                practice.replacingFighters = false;
+                paused = false;
+            }
+        }
         if (p == "CommandArea_mc.CommandBase_ADD_mc") {
             qteOwner = e.player;
             qteButton = e.value == "Right"                 ? "Right"
@@ -335,7 +351,14 @@ struct Reader {
         if ((p == "LOADING_ICON_mc" && e.value == "Loop") ||
             (p == "Round_mc" && e.value.starts_with("RD_")) ||
             (p.starts_with("Menu_mc.MainMenu_mc.Main") && e.value == "Select") || p == "Matchup") {
-            paused = false;
+            // Simple Select reuses the fight HUD. Its clock can advance under the
+            // loading screen with the old fighters still present.
+            if (p != "LOADING_ICON_mc")
+                practice.replacingFighters = false;
+            paused = practice.replacingFighters;
+            practice.simple = {};
+            stageOwner = scrollSince = 0;
+            stageName.clear();
             offline.bowl.reset();
             offline.hints.clear();
             offline.spokenHints.clear();
@@ -362,8 +385,11 @@ struct Reader {
                 help.clear();
                 // The per-field On flags are set when entering Practice,
                 // before the second loading screen, and retained by that movie.
-                for (auto& side : practice.panel)
-                    side.visible = false;
+                // A quick change moves the visible damage panel just before Loop.
+                // The game does not send a second On when the new fight resumes.
+                if (!practice.replacingFighters)
+                    for (auto& side : practice.panel)
+                        side.visible = false;
                 choosingStage = -1;
                 stageGuide[0].clear();
                 stageGuide[1].clear();
@@ -425,7 +451,8 @@ struct Reader {
                       selection != character[1];
             // Consecutive reward windows alternate between large and small
             // templates. Don't announce the album in the gap between them.
-            due = e.when + (reward ? 800 : selection.starts_with("Replay ") ? 425 : 200);
+            bool picker = stageOwner || (listActive && lists.active == Lists::Side);
+            due = e.when + (reward ? 800 : selection.starts_with("Replay ") ? 425 : picker ? 350 : 200);
         }
         // Leaving the playback side picker for a match closes the whole
         // battle log after the dialog. Only restore the card on cancellation.
@@ -450,6 +477,32 @@ struct Reader {
         if (p.ends_with(".PlyaerNum_mc.DT_PLAYER_NUM_mc") && text && !e.value.empty()) {
             pauseTitle = clean(e.value);
             pauseTitleAt = e.when;
+        }
+        auto& simple = practice.simple;
+        auto update = simple.observe(e, p);
+        if (update != SimpleSelect::Unrelated) {
+            if (update == SimpleSelect::Quiet)
+                return;
+            if (update == SimpleSelect::Commit) {
+                // Both columns change when either side is edited. The first Confirm can
+                // still be undone. Only the CPU's final Confirm starts a new fight.
+                practice.replacingFighters = true;
+                auto& left = simple.panel[0].values[2];
+                auto& right = simple.panel[1].values[2];
+                if ((left == "LEFT" && right == "RIGHT") || (left == "RIGHT" && right == "LEFT"))
+                    monitor.playerOne = left == "RIGHT";
+            }
+            selection = simple.read(update == SimpleSelect::Value);
+            info.clear();
+            overrideMenu = entered = listActive = pendingPage = storyLine = false;
+            if (update == SimpleSelect::Value && !selection.empty())
+                schedulePicker(e.when);
+            else {
+                scrollSince = 0;
+                changed = !selection.empty();
+                due = e.when + 55;
+            }
+            return;
         }
         string extra;
         bool refresh = false;
@@ -567,6 +620,10 @@ struct Reader {
         if (p == "ListArea_mc" && (e.value == "End" || e.value == "Off"))
             paused = false;
         if (p == "MainMenu_mc") {
+            if (e.value == "Start" || e.value == "End" || e.value == "Off") {
+                practice.simple = {};
+                practice.replacingFighters = false;
+            }
             if (e.value == "On" && e.site == 0x537037) {
                 paused = false;
                 selection.clear();
@@ -619,7 +676,39 @@ struct Reader {
             sampleRow = -1;
             moveName.clear();
         }
+        if (p == "StageSelect_mc" && e.value == "Start") {
+            stageOwner = e.player;
+            stageName.clear();
+            scrollSince = 0;
+            stageFlags.clear();
+            return;
+        }
+        if (stageOwner && !stageName.empty() && e.player == stageOwner &&
+            p == "StageSelect_mc.StagePanel_mc" && e.value == "Decide" && choosingStage < 0) {
+            // A random pick still shows a question mark here. Keep its result private.
+            selection = joined("Stage confirmed", stageName);
+            info.clear();
+            changed = true;
+            due = e.when + 35;
+            return;
+        }
         if (e.value == "End" || e.value == "Off") {
+            // Back to character select or the main menu can close only the help strip.
+            bool stripEnd = p == "HelpArea_mc" && e.value == "End";
+            bool sideExit = stripEnd && listActive && lists.active == Lists::Side;
+            bool gridExit = stageOwner && ((p == "StageSelect_mc" && e.player == stageOwner) ||
+                                           (stripEnd && choosingStage < 0));
+            if (sideExit || gridExit) {
+                if (sideExit) {
+                    lists.clear();
+                    listActive = false;
+                }
+                stageOwner = scrollSince = 0;
+                stageName.clear();
+                selection.clear();
+                info.clear();
+                changed = false;
+            }
             if (p == "HelpArea_mc") {
                 help.clear();
                 dialog.guide.clear();
@@ -678,6 +767,8 @@ struct Reader {
             due = e.when + 65;
             return;
         }
+        if (stageOwner && e.player != stageOwner && (e.type == 'G' || p.starts_with("StageSelect_mc.")))
+            return;
         if (p.starts_with("StageSelect_mc.InfoPanel_mc.Gimmick_mc.Icon_")) {
             auto name = string(p.substr(p.find("Icon_") + 5));
             if (name.ends_with("_mc"))
@@ -708,6 +799,7 @@ struct Reader {
             entered = false;
             selection = clean(e.value);
             if (e.type == 'G') {
+                stageName = selection;
                 if (choosingStage >= 0) {
                     selection = joined("Player " + to_string(1 + choosingStage) + " selects the stage",
                                        selection);
@@ -723,10 +815,14 @@ struct Reader {
                         }
             } else
                 selection = joined(e.path == "CharacterLeft" ? "Left" : "Right", selection);
-            changed = true;
-            if (e.type == 'C' && waitingFor >= 0)
-                info = controllerPrompt();
-            due = e.when + 85;
+            if (e.type == 'G')
+                schedulePicker(e.when);
+            else {
+                if (waitingFor >= 0)
+                    info = controllerPrompt();
+                changed = true;
+                due = e.when + 85;
+            }
             return;
         }
         if (p.ends_with("DT_Help_mc") && text) {
@@ -825,6 +921,8 @@ struct Reader {
             string line = withInfo(dialog.repeat());
             return choosingStage >= 0 ? joined("Player " + to_string(choosingStage + 1), line) : line;
         }
+        if (practice.simple.active())
+            return joined(practice.simple.read(), help);
         if (menus.current != Menus::None) {
             auto all = menus.read(true);
             if (!all.empty()) {

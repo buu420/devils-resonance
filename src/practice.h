@@ -1,5 +1,8 @@
 #pragma once
+#include "simple_select.h"
 struct Practice {
+    SimpleSelect simple;
+    bool replacingFighters = false;
     struct Panel {
         bool visible = false;
         U owner = 0;
